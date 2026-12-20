@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student Login - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Student Recruitment Portal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="company-login.html">Company</a>
+      <a href="admin-login.html">TPO Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="login-box card">
+      <span class="badge">Student Access</span>
+      <h2>Student Login</h2>
+      <p class="small center-text">
+        Registered students can login to view job openings and apply through the TPO Cell portal.
+      </p>
+
+      <div class="form">
+        <input id="s_email" class="input" placeholder="Student Email">
+        <input id="s_pass" class="input" placeholder="Password" type="password">
+        <button id="s_login" class="btn">Login</button>
+      </div>
+
+      <p class="small center-text">
+        New student? Register below first, then login.
+      </p>
+
+      <hr>
+
+      <h3>New Student Registration</h3>
+      <div class="form">
+        <input id="r_name" class="input" placeholder="Full Name">
+        <input id="r_email" class="input" placeholder="Email Address">
+        <input id="r_pass" class="input" placeholder="Password" type="password">
+        <input id="r_branch" class="input" placeholder="Branch / Department">
+        <input id="r_cgpa" class="input" placeholder="CGPA">
+        <button id="r_btn" class="btn">Register</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Student Module | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('s_login').addEventListener('click', function(){
+      const e = document.getElementById('s_email').value.trim();
+      const p = document.getElementById('s_pass').value;
+
+      if (!e || !p) {
+        alert("Please enter email and password.");
+        return;
+      }
+
+      if (!loginStudent(e,p)) {
+        alert('Invalid student credentials. Please register first or check email/password.');
+        return;
+      }
+
+      location.href = 'student-dashboard.html';
+    });
+
+    document.getElementById('r_btn').addEventListener('click', function(){
+      const name = document.getElementById('r_name').value.trim();
+      const email = document.getElementById('r_email').value.trim();
+      const pass = document.getElementById('r_pass').value;
+      const branch = document.getElementById('r_branch').value.trim();
+      const cgpa = document.getElementById('r_cgpa').value.trim();
+
+      if (!name || !email || !pass || !branch || !cgpa) {
+        alert('Please fill all registration details.');
+        return;
+      }
+
+      const res = registerStudent(name,email,pass,branch,cgpa);
+
+      if (!res.ok) {
+        alert(res.msg);
+        return;
+      }
+
+      alert('Registration successful. Now login using your email and password.');
+
+      document.getElementById('s_email').value = email;
+      document.getElementById('s_pass').value = pass;
+
+      document.getElementById('r_name').value = '';
+      document.getElementById('r_email').value = '';
+      document.getElementById('r_pass').value = '';
+      document.getElementById('r_branch').value = '';
+      document.getElementById('r_cgpa').value = '';
+    });
+  </script>
+</body>
+</html>

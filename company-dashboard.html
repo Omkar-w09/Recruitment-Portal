@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Company Dashboard - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Company Recruitment Dashboard</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">View Jobs</a>
+      <a class="logout-link" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="badge">Recruiter Dashboard</span>
+      <h2 id="compName">Company</h2>
+      <p class="small">
+        Post job openings for eligible students through the TPO Cell recruitment portal.
+      </p>
+    </div>
+
+    <section class="dashboard-grid">
+      <div class="stat-card">
+        <h3>Post New Job</h3>
+        <p>Add job title, location, and eligibility criteria for student applications.</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Recruitment Support</h3>
+        <p>All applications submitted by students can be monitored by the TPO Admin.</p>
+      </div>
+    </section>
+
+    <div class="card">
+      <h3>Post Job Opening</h3>
+      <div class="form">
+        <input id="j_title" class="input" placeholder="Job Title">
+        <input id="j_location" class="input" placeholder="Job Location">
+        <input id="j_criteria" class="input" placeholder="Eligibility Criteria">
+        <button id="postJob" class="btn">Post Job</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Jobs Posted by Company</h3>
+      <div id="postedJobs"></div>
+    </div>
+  </main>
+
+  <footer>
+    Company Dashboard | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const cur = getCurrent();
+
+    if (!cur || cur.type !== 'company') {
+      location.href = 'company-login.html';
+    }
+
+    const users = readUsers();
+    const company = users.companies.find(c => c.email === cur.email) || { name: cur.email };
+
+    document.getElementById('compName').innerText = company.name;
+
+    function refreshPosted() {
+      const jobs = readJobs().filter(j => j.company === company.name);
+      const container = document.getElementById('postedJobs');
+
+      if (jobs.length === 0) {
+        container.innerHTML = '<div class="small">No jobs posted yet.</div>';
+      } else {
+        container.innerHTML = jobs.map(j => `
+          <div class="card mini-card">
+            <strong>${j.title}</strong>
+            <div class="small">Location: ${j.location}</div>
+            <div class="small">Criteria: ${j.criteria}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    refreshPosted();
+
+    document.getElementById('postJob').addEventListener('click', function(){
+      const title = document.getElementById('j_title').value.trim();
+      const loc = document.getElementById('j_location').value.trim();
+      const crit = document.getElementById('j_criteria').value.trim();
+
+      if (!title || !loc || !crit) {
+        alert('Please fill all job details.');
+        return;
+      }
+
+      addJob(title, company.name, loc, crit);
+
+      alert('Job posted successfully.');
+
+      document.getElementById('j_title').value = '';
+      document.getElementById('j_location').value = '';
+      document.getElementById('j_criteria').value = '';
+
+      refreshPosted();
+    });
+  </script>
+</body>
+</html>

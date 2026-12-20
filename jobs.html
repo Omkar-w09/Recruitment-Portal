@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Job Listings - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Job Listings</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="student-dashboard.html">Student Dashboard</a>
+      <a class="logout-link" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="badge">Recruitment Opportunities</span>
+      <h2>Available Job Openings</h2>
+      <p class="small">
+        View job openings posted by recruiters and apply for suitable opportunities.
+      </p>
+    </div>
+
+    <div id="jobsContainer"></div>
+  </main>
+
+  <footer>
+    Job Listings | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    renderJobsList('jobsContainer');
+  </script>
+</body>
+</html>

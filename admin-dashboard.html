@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TPO Admin Dashboard - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>TPO Admin Dashboard</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">View Jobs</a>
+      <a class="logout-link" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="badge">TPO Cell Administration</span>
+      <h2>Placement Monitoring Dashboard</h2>
+      <p class="small">
+        View registered students and monitor job applications submitted through the recruitment portal.
+      </p>
+    </div>
+
+    <section class="dashboard-grid">
+      <div class="stat-card">
+        <h3 id="studentCount">0</h3>
+        <p>Total Registered Students</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="applicationCount">0</h3>
+        <p>Total Applications Submitted</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="jobCount">0</h3>
+        <p>Total Job Openings</p>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Registered Students</h2>
+      <div id="studentsList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Submitted Applications</h2>
+      <div id="appsList"></div>
+    </div>
+  </main>
+
+  <footer>
+    TPO Admin Dashboard | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const cur = getCurrent();
+
+    if (!cur || cur.type !== 'admin') {
+      location.href = 'admin-login.html';
+    }
+
+    const users = readUsers();
+    const students = users.students || [];
+    const apps = readApps();
+    const jobs = readJobs();
+
+    document.getElementById('studentCount').innerText = students.length;
+    document.getElementById('applicationCount').innerText = apps.length;
+    document.getElementById('jobCount').innerText = jobs.length;
+
+    const sl = document.getElementById('studentsList');
+
+    if (students.length === 0) {
+      sl.innerHTML = '<div class="small">No students registered yet.</div>';
+    } else {
+      sl.innerHTML = `
+        <table class="table">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Branch</th>
+            <th>CGPA</th>
+          </tr>
+          ${students.map(s => `
+            <tr>
+              <td>${s.name}</td>
+              <td>${s.email}</td>
+              <td>${s.branch || '-'}</td>
+              <td>${s.cgpa || '-'}</td>
+            </tr>
+          `).join('')}
+        </table>
+      `;
+    }
+
+    const appsCont = document.getElementById('appsList');
+
+    if (apps.length === 0) {
+      appsCont.innerHTML = '<div class="small">No applications submitted yet.</div>';
+    } else {
+      appsCont.innerHTML = apps.map(a => {
+        const job = jobs.find(j => j.id === a.jobId) || {};
+        return `
+          <div class="card mini-card">
+            <strong>${job.title || 'Job'}</strong>
+            <div class="small">Company: ${job.company || 'Not Available'}</div>
+            <div class="small">Student Email: ${a.studentEmail}</div>
+            <div>Status: <span class="status">${a.status}</span></div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

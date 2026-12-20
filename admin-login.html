@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TPO Admin Login - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>TPO Admin Portal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="student-login.html">Student</a>
+      <a href="company-login.html">Company</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="login-box card">
+      <span class="badge">TPO Administration</span>
+      <h2>Admin Login</h2>
+      <p class="small center-text">
+        TPO Admin can monitor registered students and recruitment applications.
+      </p>
+
+      <div class="form">
+        <input id="a_email" class="input" placeholder="Admin Email">
+        <input id="a_pass" class="input" placeholder="Password" type="password">
+        <button id="a_login" class="btn">Login</button>
+      </div>
+
+      <p class="small center-text">
+        Demo Admin Login: admin@college.com / admin123
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    TPO Admin Module | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('a_login').addEventListener('click', function(){
+      const e = document.getElementById('a_email').value.trim();
+      const p = document.getElementById('a_pass').value;
+
+      if (!e || !p) {
+        alert("Please enter email and password.");
+        return;
+      }
+
+      if (!loginAdmin(e,p)) {
+        alert('Invalid admin credentials. Try demo: admin@college.com / admin123');
+        return;
+      }
+
+      location.href = 'admin-dashboard.html';
+    });
+  </script>
+</body>
+</html>

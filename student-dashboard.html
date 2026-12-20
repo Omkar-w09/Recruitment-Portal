@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student Dashboard - Recruitment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Student Placement Dashboard</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a class="logout-link" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="header-row">
+        <div>
+          <span class="badge">Student Dashboard</span>
+          <h2>Welcome to Your Placement Portal</h2>
+          <p class="small">
+            View current recruitment opportunities and track your applications.
+          </p>
+        </div>
+
+        <div class="topbar">
+          Logged in as <span id="userEmail">-</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard-grid">
+      <div class="stat-card">
+        <h3>Available Jobs</h3>
+        <p>Explore opportunities posted by registered recruiters.</p>
+        <a class="btn" href="jobs.html">View Jobs</a>
+      </div>
+
+      <div class="stat-card">
+        <h3>My Applications</h3>
+        <p>Track jobs you have applied for through the portal.</p>
+      </div>
+    </section>
+
+    <div id="appliedList" class="card">
+      <h3>Application History</h3>
+      <div id="appsContainer"></div>
+    </div>
+  </main>
+
+  <footer>
+    Student Dashboard | Recruitment Portal for TPO Cell
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const cur = getCurrent();
+
+    if (!cur || cur.type !== 'student') {
+      location.href = 'student-login.html';
+    }
+
+    document.getElementById('userEmail').innerText = cur.email;
+
+    const apps = readApps();
+    const jobs = readJobs();
+    const myApps = apps.filter(a => a.studentEmail === cur.email);
+    const container = document.getElementById('appsContainer');
+
+    if (myApps.length === 0) {
+      container.innerHTML = '<div class="small">You have not applied for any job yet.</div>';
+    } else {
+      container.innerHTML = myApps.map(a => {
+        const job = jobs.find(j => j.id === a.jobId) || {};
+        return `
+          <div class="card mini-card">
+            <strong>${job.title || 'Job'}</strong>
+            <div class="small">Company: ${job.company || 'Not Available'}</div>
+            <div class="small">Location: ${job.location || 'Not Available'}</div>
+            <div>Status: <span class="status">${a.status}</span></div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
